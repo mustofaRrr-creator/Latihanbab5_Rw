@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Table Example</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Data Table Example</h1>
+        <button id="loadData" class="btn btn-primary mb-3">Load Data</button>
+
+        <!-- Table to display data -->
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                </tr>
+            </thead>
+            <tbody id="dataTableBody">
+                <!-- Data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- JavaScript and jQuery Code -->
+    <script>
+        $(document).ready(function () {
+            $('#loadData').click(function () {
+                // Using Ajax to fetch data 
+                $.ajax({
+                    url: 'https://jsonplaceholder.typicode.com/users', // Example API 
+                    method: 'GET',
+                    success: function (data) {
+                        let tableBody = '';
+
+                        // Loop through the data and create table rows 
+                        $.each(data, function (index, item) {
+                            tableBody += `<tr> 
+                        <td>${item.id}</td> 
+                        <td>${item.name}</td> 
+                        <td>${item.username}</td> 
+                    </tr>`;
+                        });
+
+                        // Insert the rows into the table body 
+                        $('#dataTableBody').html(tableBody);
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    }
+                });
+            });
+        }); 
+    </script>
+
+    <!-- Bootstrap JS (optional for modal and other components) -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+
+</html>
